@@ -73,7 +73,7 @@ jobs:
           set -euo pipefail
           export ANDROID_NDK_HOME="$ANDROID_HOME/ndk/28.2.13676358"
           echo "ANDROID_NDK_HOME=$ANDROID_NDK_HOME" >> "$GITHUB_ENV"
-          bazel build //android/app:daily_you --android_platforms=@rules_android//:x86_64
+          bazel build //android/app:daily_you --android_platforms=@rules_android//:x86_64 --@rules_flutter_core//flutter:mode=debug
           apk=bazel-bin/android/app/daily_you.apk
           printf 'APK path: %s\n' "$apk"
           stat -c 'APK size: %s bytes' "$apk"
