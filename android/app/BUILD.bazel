@@ -15,7 +15,6 @@ flutter_android_app(
 kt_android_library(
     name = "main_activity",
     srcs = [
-        "src/main/kotlin/SafTransferPlugin.kt",
         "src/main/kotlin/com/demizo/daily_you/MainActivity.kt",
     ],
     deps = [
