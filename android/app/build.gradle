@@ -36,7 +36,7 @@ if (playKeystorePropertiesFile.exists()) {
 
 android {
     namespace = "com.demizo.daily_you"
-    compileSdkVersion 37
+    compileSdkVersion 36
     ndkVersion = flutter.ndkVersion
 
     compileOptions {

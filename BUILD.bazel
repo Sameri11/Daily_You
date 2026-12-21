@@ -9,6 +9,7 @@ flutter_core(
     name = "app",
     srcs = glob(["lib/**/*.dart"]),
     dart_plugin_registrant = "lib/dart_plugin_registrant.dart",
+    experimental_standalone_assets = True,
     hook_outputs = {"android": "@flutter_plugins//:hook_outputs"},
     native_build_env = "@rules_flutter_android//flutter:native_build_env",
     platforms = [FLUTTER_ANDROID],
