@@ -7,7 +7,7 @@ flutter_android_app(
     name = "daily_you",
     core = "//:app",
     manifest_values = {"applicationId": "com.demizo.daily_you"},
-    resource_files = ["bazel-res/values/strings.xml"],
+    resource_files = glob(["src/main/res/**"]) + ["bazel-res/values/strings.xml"],
     plugins = "@flutter_plugins",
     deps = [":main_activity"],
 )
