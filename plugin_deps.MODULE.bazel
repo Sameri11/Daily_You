@@ -16,6 +16,7 @@ maven.install(
         "androidx.browser:browser:1.9.0",
         "androidx.core:core:1.18.0",
         "androidx.core:core-ktx:1.16.0",
+        "androidx.concurrent:concurrent-futures:1.1.0",
         "androidx.datastore:datastore:1.1.7",
         "androidx.datastore:datastore-preferences:1.1.7",
         "androidx.documentfile:documentfile:1.1.0",
