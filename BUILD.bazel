@@ -8,6 +8,7 @@ exports_files(["plugin_deps.MODULE.bazel"])
 flutter_core(
     name = "app",
     srcs = glob(["lib/**/*.dart"]),
+    assets = glob(["assets/**", "shaders/**"], allow_empty = True),
     dart_plugin_registrant = "lib/dart_plugin_registrant.dart",
     experimental_standalone_assets = True,
     hook_outputs = {"android": "@flutter_plugins//:hook_outputs"},
