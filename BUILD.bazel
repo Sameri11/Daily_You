@@ -12,6 +12,14 @@ flutter_core(
     experimental_standalone_assets = True,
     hook_outputs = {"android": "@flutter_plugins//:hook_outputs"},
     native_build_env = "@rules_flutter_android//flutter:native_build_env",
+    path_deps = [
+        "//packages/backup_crypto:srcs",
+        "//packages/external_opener:srcs",
+        "//packages/performance_hint:srcs",
+        "//packages/record_mood:srcs",
+        "//packages/saf_transfer:srcs",
+        "//packages/share_receiver:srcs",
+    ],
     platforms = [FLUTTER_ANDROID],
     pub = "@pub",
 )
