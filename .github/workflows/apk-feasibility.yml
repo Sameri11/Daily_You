@@ -26,7 +26,7 @@ jobs:
         with:
           packages: platform-tools
       - name: Install Android SDK
-        run: sdkmanager 'platforms;android-37' 'build-tools;37.0.0'
+        run: sdkmanager --channel=3 'platforms;android-37' 'build-tools;37.0.0'
       - name: Build and inspect APK
         shell: bash
         run: |
@@ -47,6 +47,11 @@ jobs:
     timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: Sameri11/rules_flutter
+          ref: fb511dcc1f906394cbca006179f3363aaf97629a
+          path: .ci-rules
       - uses: actions/setup-java@v5
         with:
           distribution: temurin

@@ -1,9 +1,9 @@
 """Consumer recipe for sqlite3's prebuilt Android library."""
 
-load("@rules_flutter//flutter:defs.bzl", "flutter_native_contribution")
+load("@rules_flutter_core//flutter:defs.bzl", "flutter_native_contribution")
 
 _LIBRARIES = {
-    "arm64-v8a": Label("@libsqlite3_android_arm64//file"),
+    "x86_64": Label("@libsqlite3_android_x86_64//file"),
 }
 
 def sqlite3_recipe(name, info):

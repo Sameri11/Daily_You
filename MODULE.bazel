@@ -3,19 +3,32 @@ module(
     version = "0.0.1",
 )
 
-bazel_dep(name = "sameri11_rules_flutter", version = "0.1.0", repo_name = "rules_flutter")
-git_override(
-    module_name = "sameri11_rules_flutter",
-    remote = "https://github.com/Sameri11/rules_flutter.git",
-    commit = "fb511dcc1f906394cbca006179f3363aaf97629a",
+bazel_dep(name = "sameri11_rules_flutter_core", version = "0.1.0", repo_name = "rules_flutter_core")
+local_path_override(
+    module_name = "sameri11_rules_flutter_core",
+    path = ".ci-rules/rules_flutter_core",
 )
+bazel_dep(name = "sameri11_rules_flutter_android", version = "0.1.0", repo_name = "rules_flutter_android")
+local_path_override(
+    module_name = "sameri11_rules_flutter_android",
+    path = ".ci-rules/rules_flutter_android",
+)
+
+flutter = use_extension("@rules_flutter_core//flutter:extensions.bzl", "flutter")
+flutter.sdk(version = "3.50.0")
+pub = use_extension("@rules_flutter_core//flutter:extensions.bzl", "pub")
+pub.lock(
+    name = "pub",
+    lock = "//:pubspec.lock",
+)
+use_repo(pub, "pub")
 
 include("//android:config.MODULE.bazel")
 http_file = use_repo_rule("@bazel_tools//tools/build_defs/repo:http.bzl", "http_file")
 http_file(
-    name = "libsqlite3_android_arm64",
+    name = "libsqlite3_android_x86_64",
     urls = ["https://github.com/simolus3/sqlite3.dart/releases/download/" +
-            "sqlite3-3.4.0/libsqlite3.arm64.android.so"],
-    sha256 = "e99515af1d7119fb61843ae5e597344e7f258563de3a7e5a3869f627aab2887b",
+            "sqlite3-3.4.0/libsqlite3.x64.android.so"],
+    sha256 = "e5a2d46ac5e11f471e1aaedfd364f54c7961a6900432d289ea3f5781bcaaf4cd",
     downloaded_file_path = "libsqlite3.so",
 )
