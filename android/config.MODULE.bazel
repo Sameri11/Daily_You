@@ -37,7 +37,6 @@ plugins.package(
 )
 plugins.package(
     name = "sqlite3",
-    package_version = "3.7.0",
     bzl_file = "//bazel/flutter:sqlite3.bzl",
     macro = "sqlite3_recipe",
 )

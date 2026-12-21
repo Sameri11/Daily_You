@@ -20,6 +20,7 @@ def sqlite3_recipe(name, info):
     flutter_native_contribution(
         name = name + "_flutter_native",
         libraries = {abi: _LIBRARIES[abi] for abi in info.abis},
+        package_version = info.version,
         code_assets = {
             "package:sqlite3/src/ffi/libsqlite3.g.dart": "libsqlite3.so",
         },
