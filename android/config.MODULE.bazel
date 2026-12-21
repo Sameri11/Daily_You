@@ -44,6 +44,10 @@ plugins.package(
     bzl_file = "//bazel/flutter:sqlite3.bzl",
     macro = "sqlite3_recipe",
 )
+plugins.package(
+    name = "workmanager_android",
+    artifacts = ["com.google.guava:guava:28.1-android"],
+)
 use_repo(plugins, "flutter_plugins")
 
 include("//:plugin_deps.MODULE.bazel")
