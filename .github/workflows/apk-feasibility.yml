@@ -38,7 +38,7 @@ jobs:
           sha256sum "$apk"
           printf 'APK lib entries:\n'
           unzip -Z1 "$apk" | grep -E '^lib/[^/]+/' | sort -u || true
-          aapt2 dump badging "$apk" | grep -E "^(package:|sdkVersion:|targetSdkVersion:|compileSdkVersion:|platformBuildVersionCode:)" || true
+          "$ANDROID_HOME/build-tools/36.0.0/aapt2" dump badging "$apk" | grep -E "^(package:|sdkVersion:|targetSdkVersion:|compileSdkVersion:|platformBuildVersionCode:)" || true
           printf 'kernel_blob.bin: '
           if unzip -Z1 "$apk" | grep -Eq '(^|/)kernel_blob\.bin$'; then echo present; else echo absent; fi
 
@@ -80,6 +80,6 @@ jobs:
           sha256sum "$apk"
           printf 'APK lib entries:\n'
           unzip -Z1 "$apk" | grep -E '^lib/[^/]+/' | sort -u || true
-          aapt2 dump badging "$apk" | grep -E "^(package:|sdkVersion:|targetSdkVersion:|compileSdkVersion:|platformBuildVersionCode:)" || true
+          "$ANDROID_HOME/build-tools/36.0.0/aapt2" dump badging "$apk" | grep -E "^(package:|sdkVersion:|targetSdkVersion:|compileSdkVersion:|platformBuildVersionCode:)" || true
           printf 'kernel_blob.bin: '
           if unzip -Z1 "$apk" | grep -Eq '(^|/)kernel_blob\.bin$'; then echo present; else echo absent; fi
