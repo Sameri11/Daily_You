@@ -1,0 +1,9 @@
+load("@rules_flutter//flutter:defs.bzl", "flutter_app")
+
+package(default_visibility = ["//visibility:public"])
+
+exports_files(["plugin_deps.MODULE.bazel"])
+
+flutter_app(
+    abis = ["arm64-v8a"],
+)

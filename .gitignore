@@ -5,11 +5,9 @@
 *.swp
 .DS_Store
 .atom/
-.build/
 .buildlog/
 .history
 .svn/
-.swiftpm/
 migrate_working_dir/
 
 # IntelliJ related
@@ -33,6 +31,7 @@ migrate_working_dir/
 .pub-cache/
 .pub/
 /build/
+/bazel-*
 
 # Symbolication related
 app.*.symbols
@@ -56,9 +55,6 @@ appimage-build
 # direnv
 .direnv/
 android/app/.cxx/
-
-# Gradle caches for local Flutter packages
-/packages/*/android/.gradle/
 
 # Current changelog
 changelog.txt

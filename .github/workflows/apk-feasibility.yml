@@ -1,0 +1,76 @@
+name: APK feasibility
+
+on:
+  push:
+    branches: [prototype/daily-you]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  stock:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: 3.50.0
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: android-actions/setup-android@v3
+      - name: Install Android SDK
+        run: sdkmanager 'platforms;android-37' 'build-tools;37.0.0'
+      - name: Build and inspect APK
+        shell: bash
+        run: |
+          set -euo pipefail
+          flutter build apk --debug --target-platform android-x64
+          apk=build/app/outputs/flutter-apk/app-debug.apk
+          printf 'APK path: %s\n' "$apk"
+          stat -c 'APK size: %s bytes' "$apk"
+          sha256sum "$apk"
+          printf 'APK lib entries:\n'
+          unzip -Z1 "$apk" | grep -E '^lib/[^/]+/' | sort -u || true
+          aapt2 dump badging "$apk" | grep -E "^(package:|sdkVersion:|targetSdkVersion:|compileSdkVersion:|platformBuildVersionCode:)" || true
+          printf 'kernel_blob.bin: '
+          if unzip -Z1 "$apk" | grep -Eq '(^|/)kernel_blob\.bin$'; then echo present; else echo absent; fi
+
+  bazel:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: android-actions/setup-android@v3
+      - name: Install Android SDK
+        run: sdkmanager 'platforms;android-36' 'build-tools;36.0.0' 'ndk;28.2.13676358'
+      - name: Install Bazelisk
+        run: |
+          curl --fail --location --retry 2 --output "$RUNNER_TEMP/bazel" https://github.com/bazelbuild/bazelisk/releases/download/v1.29.0/bazelisk-linux-amd64
+          echo "5a408715e932c0250d28bd84555f12edbf70117de42f9181691c736eacc4a992  $RUNNER_TEMP/bazel" | sha256sum --check
+          chmod +x "$RUNNER_TEMP/bazel"
+          echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
+      - name: Build and inspect APK
+        shell: bash
+        run: |
+          set -euo pipefail
+          export ANDROID_NDK_HOME="$ANDROID_HOME/ndk/28.2.13676358"
+          echo "ANDROID_NDK_HOME=$ANDROID_NDK_HOME" >> "$GITHUB_ENV"
+          bazel build //android/app:daily_you --android_platforms=@rules_android//:x86_64
+          apk=bazel-bin/android/app/daily_you.apk
+          printf 'APK path: %s\n' "$apk"
+          stat -c 'APK size: %s bytes' "$apk"
+          sha256sum "$apk"
+          printf 'APK lib entries:\n'
+          unzip -Z1 "$apk" | grep -E '^lib/[^/]+/' | sort -u || true
+          aapt2 dump badging "$apk" | grep -E "^(package:|sdkVersion:|targetSdkVersion:|compileSdkVersion:|platformBuildVersionCode:)" || true
+          printf 'kernel_blob.bin: '
+          if unzip -Z1 "$apk" | grep -Eq '(^|/)kernel_blob\.bin$'; then echo present; else echo absent; fi

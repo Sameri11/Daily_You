@@ -1,0 +1,21 @@
+module(
+    name = "daily_you",
+    version = "0.0.1",
+)
+
+bazel_dep(name = "sameri11_rules_flutter", version = "0.1.0", repo_name = "rules_flutter")
+git_override(
+    module_name = "sameri11_rules_flutter",
+    remote = "https://github.com/Sameri11/rules_flutter.git",
+    commit = "fb511dcc1f906394cbca006179f3363aaf97629a",
+)
+
+include("//android:config.MODULE.bazel")
+http_file = use_repo_rule("@bazel_tools//tools/build_defs/repo:http.bzl", "http_file")
+http_file(
+    name = "libsqlite3_android_arm64",
+    urls = ["https://github.com/simolus3/sqlite3.dart/releases/download/" +
+            "sqlite3-3.4.0/libsqlite3.arm64.android.so"],
+    sha256 = "e99515af1d7119fb61843ae5e597344e7f258563de3a7e5a3869f627aab2887b",
+    downloaded_file_path = "libsqlite3.so",
+)

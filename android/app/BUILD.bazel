@@ -1,0 +1,40 @@
+load("@rules_android//rules:rules.bzl", "android_library")
+load("@rules_flutter//flutter:defs.bzl", "flutter_android_binary", "flutter_embedding_library")
+load("@rules_kotlin//kotlin:android.bzl", "kt_android_library")
+
+package(default_visibility = ["//visibility:public"])
+
+flutter_embedding_library(name = "flutter_embedding")
+
+flutter_android_binary(
+    name = "daily_you",
+    abis = ["arm64-v8a"],
+    app = "//:app",
+    manifest_values = {"applicationId": "com.demizo.daily_you"},
+    deps = [":main_activity"],
+)
+
+android_library(
+    name = "generated_plugin_registrant",
+    srcs = ["src/main/java/io/flutter/plugins/GeneratedPluginRegistrant.java"],
+    deps = [
+        ":flutter_embedding",
+        "@flutter_plugins//:all",
+        "@flutter_maven//:androidx_annotation_annotation_jvm",
+    ],
+)
+
+kt_android_library(
+    name = "main_activity",
+    srcs = [
+        "src/main/kotlin/SafTransferPlugin.kt",
+        "src/main/kotlin/com/demizo/daily_you/MainActivity.kt",
+    ],
+    deps = [
+        ":flutter_embedding",
+        "@flutter_maven//:androidx_documentfile_documentfile",
+        "@flutter_maven//:androidx_window_window",
+        "@flutter_maven//:androidx_window_window_java",
+        "@flutter_maven//:org_jetbrains_kotlinx_kotlinx_coroutines_android",
+    ],
+)
