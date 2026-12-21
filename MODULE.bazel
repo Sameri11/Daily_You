@@ -28,7 +28,7 @@ http_file = use_repo_rule("@bazel_tools//tools/build_defs/repo:http.bzl", "http_
 http_file(
     name = "libsqlite3_android_x86_64",
     urls = ["https://github.com/simolus3/sqlite3.dart/releases/download/" +
-            "sqlite3-3.4.0/libsqlite3.x64.android.so"],
-    sha256 = "e5a2d46ac5e11f471e1aaedfd364f54c7961a6900432d289ea3f5781bcaaf4cd",
+            "sqlite3-3.7.0/libsqlite3.x64.android.so"],
+    sha256 = "949965f0eba976f707ae364cdcb42c342b5f0626081f8d7f0378fb7b52848772",
     downloaded_file_path = "libsqlite3.so",
 )

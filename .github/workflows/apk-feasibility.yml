@@ -31,8 +31,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          flutter build apk --debug --target-platform android-x64
-          apk=build/app/outputs/flutter-apk/app-debug.apk
+          flutter build apk --debug --flavor fdroid --target-platform android-x64
+          apk=build/app/outputs/flutter-apk/app-fdroid-debug.apk
           printf 'APK path: %s\n' "$apk"
           stat -c 'APK size: %s bytes' "$apk"
           sha256sum "$apk"
