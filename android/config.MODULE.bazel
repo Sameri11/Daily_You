@@ -65,7 +65,6 @@ plugins.project(
         # Gradle's runtime selection. v_video_compressor declares media3-common
         # 1.8.0 while video_player_android's exoplayer 1.9.2 needs common 1.9.2;
         # with 1.8.0 pinned, just_audio fails on ExoPlayer.getAudioSessionId().
-        # Drop once the generated install follows Gradle's runtime selection here.
         "androidx.media3:media3-common:1.9.2",
     ],
 )
