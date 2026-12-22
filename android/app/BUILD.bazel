@@ -1,0 +1,30 @@
+load("@rules_flutter_android//flutter:defs.bzl", "flutter_android_app")
+load("@rules_kotlin//kotlin:android.bzl", "kt_android_library")
+
+package(default_visibility = ["//visibility:public"])
+
+flutter_android_app(
+    name = "daily_you",
+    core = "//:app",
+    manifest_values = {
+        "applicationId": "com.demizo.daily_you",
+        "minSdkVersion": "24",
+    },
+    resource_files = glob(["src/main/res/**"]) + ["bazel-res/values/strings.xml"],
+    plugins = "@flutter_plugins",
+    deps = [":main_activity"],
+)
+
+kt_android_library(
+    name = "main_activity",
+    srcs = [
+        "src/main/kotlin/com/demizo/daily_you/MainActivity.kt",
+    ],
+    deps = [
+        ":daily_you_inputs",
+        "@flutter_maven//:androidx_documentfile_documentfile",
+        "@flutter_maven//:androidx_window_window",
+        "@flutter_maven//:androidx_window_window_java",
+        "@flutter_maven//:org_jetbrains_kotlinx_kotlinx_coroutines_android",
+    ],
+)

@@ -1,0 +1,6 @@
+package(default_visibility = ["//visibility:public"])
+
+exports_files([
+    "daily_you_fixes.bzl",
+    "sqlite3.bzl",
+])

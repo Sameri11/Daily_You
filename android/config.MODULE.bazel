@@ -1,0 +1,52 @@
+bazel_dep(name = "rules_android", version = "0.7.3")
+bazel_dep(name = "rules_kotlin", version = "2.4.0")
+bazel_dep(name = "rules_jvm_external", version = "7.1")
+
+maven = use_extension("@rules_jvm_external//:extensions.bzl", "maven")
+use_repo(maven, "flutter_maven")
+
+android_sdk = use_extension(
+    "@rules_android//rules/android_sdk_repository:rule.bzl",
+    "android_sdk_repository_extension",
+)
+android_sdk.configure(
+    build_tools_version = "36.0.0",
+)
+use_repo(android_sdk, "androidsdk")
+register_toolchains("@androidsdk//:all")
+
+android_ndk = use_extension("@rules_flutter_android//flutter:extensions.bzl", "android_ndk")
+use_repo(android_ndk, "androidndk", "androidndk_cmake")
+register_toolchains("@androidndk//:all")
+
+plugins = use_extension("@rules_flutter_android//flutter:extensions.bzl", "flutter_plugins_ext")
+plugins.project(
+    abis = ["x86_64"],
+    maven_repo = "@flutter_maven//:pin",
+    pub = "@pub",
+)
+plugins.package(
+    name = "objective_c",
+    bzl_file = "//bazel/flutter:objective_c.bzl",
+)
+plugins.package(
+    name = "sqflite_android",
+    artifacts = ["org.jetbrains:annotations:23.0.0"],
+)
+plugins.package(
+    name = "url_launcher_android",
+    bzl_file = "//bazel/flutter:daily_you_fixes.bzl",
+    macro = "url_launcher_android_recipe",
+)
+plugins.package(
+    name = "sqlite3",
+    bzl_file = "//bazel/flutter:sqlite3.bzl",
+    macro = "sqlite3_recipe",
+)
+plugins.package(
+    name = "workmanager_android",
+    artifacts = ["com.google.guava:guava:28.1-android"],
+)
+use_repo(plugins, "flutter_plugins")
+
+include("//:plugin_deps.MODULE.bazel")
