@@ -387,7 +387,7 @@
     "@@sameri11_rules_flutter_android+//flutter:extensions.bzl%flutter_plugins_ext": {
       "general": {
         "bzlTransitiveDigest": "cHbpCLg1OLFUQzWTzI1o2UJJaUCJdUKRT/d7TjksEJw=",
-        "usagesDigest": "2IuCZ2854OjcaVm97rDJnklovHzd5pU9J7ifWk0Va8M=",
+        "usagesDigest": "PiVzdKKSgg1U7RR6/75xprKN5Gc5KhwCviaRf55F7mU=",
         "recordedInputs": [
           "REPO_MAPPING:,flutter_maven rules_jvm_external++maven+flutter_maven",
           "REPO_MAPPING:,pub sameri11_rules_flutter_core++pub+pub",
@@ -429,7 +429,6 @@
               "build_config_fields": {},
               "recipes": {
                 "objective_c": "{\"bzl\":\"@@//bazel/flutter:objective_c.bzl\",\"macro\":\"objective_c_recipe\",\"root\":true}",
-                "url_launcher_android": "{\"bzl\":\"@@//bazel/flutter:daily_you_fixes.bzl\",\"macro\":\"url_launcher_android_recipe\",\"root\":true}",
                 "sqlite3": "{\"bzl\":\"@@//bazel/flutter:sqlite3.bzl\",\"macro\":\"sqlite3_recipe\",\"root\":true}"
               },
               "mode_debug": "'@@sameri11_rules_flutter_core+//flutter:mode_debug'",
