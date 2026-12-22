@@ -3,7 +3,35 @@ bazel_dep(name = "rules_kotlin", version = "2.4.0")
 bazel_dep(name = "rules_jvm_external", version = "7.1")
 
 maven = use_extension("@rules_jvm_external//:extensions.bzl", "maven")
-use_repo(maven, "flutter_maven")
+maven.install(
+    name = "rules_android_maven",
+    known_contributing_modules = ["rules_android"],
+    repositories = [
+        "https://maven.google.com",
+        "https://maven-central.storage-download.googleapis.com/maven2",
+        "https://repo1.maven.org/maven2",
+    ],
+    use_starlark_android_rules = True,
+)
+maven.install(
+    name = "android_ide_common_30_1_3",
+    known_contributing_modules = ["rules_android"],
+    repositories = [
+        "https://maven.google.com",
+        "https://maven-central.storage-download.googleapis.com/maven2",
+        "https://repo1.maven.org/maven2",
+    ],
+    use_starlark_android_rules = True,
+)
+maven.install(
+    name = "bazel_worker_maven",
+    known_contributing_modules = ["bazel_worker_java"],
+    repositories = [
+        "https://maven-central.storage-download.googleapis.com/maven2",
+        "https://repo1.maven.org/maven2",
+    ],
+)
+use_repo(maven, "android_ide_common_30_1_3", "bazel_worker_maven", "flutter_maven", "rules_android_maven")
 
 android_sdk = use_extension(
     "@rules_android//rules/android_sdk_repository:rule.bzl",
@@ -37,6 +65,7 @@ plugins.project(
         # Gradle's runtime selection. v_video_compressor declares media3-common
         # 1.8.0 while video_player_android's exoplayer 1.9.2 needs common 1.9.2;
         # with 1.8.0 pinned, just_audio fails on ExoPlayer.getAudioSessionId().
+        # Drop once the generated install follows Gradle's runtime selection here.
         "androidx.media3:media3-common:1.9.2",
     ],
 )
@@ -47,11 +76,6 @@ plugins.package(
 plugins.package(
     name = "sqflite_android",
     artifacts = ["org.jetbrains:annotations:23.0.0"],
-)
-plugins.package(
-    name = "url_launcher_android",
-    bzl_file = "//bazel/flutter:daily_you_fixes.bzl",
-    macro = "url_launcher_android_recipe",
 )
 plugins.package(
     name = "sqlite3",
